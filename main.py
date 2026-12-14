@@ -6,6 +6,8 @@ BITS = [1 << i for i in range(64)]
 
 def max_clique(cadj, k, best):
     # Tomita MCS branch and bound on bitmask adjacency (complement graph).
+    bits = BITS
+
     def expand(size, cand):
         nonlocal best
         order = [0] * k
@@ -34,7 +36,7 @@ def max_clique(cadj, k, best):
                 expand(size + 1, nxt)
             elif size + 1 > best:
                 best = size + 1
-            cand &= ~BITS[v]
+            cand &= ~bits[v]
 
     expand(0, (1 << k) - 1)
     return best
